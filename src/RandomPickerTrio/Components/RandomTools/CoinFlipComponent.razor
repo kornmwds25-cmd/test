@@ -1,19 +1,73 @@
 <MudCard Class="h-100">
     <MudCardContent>
         <MudText Typo="Typo.h5" GutterBottom="true">Münzwurf</MudText>
+
         <MudText Typo="Typo.body2" Color="Color.Secondary">
-            Platzhalter für Person A. Hier wird später zufällig Kopf oder Zahl bestimmt.
+            Wirf eine virtuelle Münze und erhalte zufällig Kopf oder Zahl.
         </MudText>
 
         <MudPaper Class="pa-4 mt-4" Outlined="true">
-            <MudText Typo="Typo.subtitle1">Aktuelles Ergebnis:</MudText>
-            <MudText Typo="Typo.h6">Noch kein Münzwurf</MudText>
+            <MudStack Spacing="2">
+                <MudText Typo="Typo.subtitle1">Aktuelles Ergebnis:</MudText>
+
+                <MudText Typo="Typo.h4" Color="Color.Primary">
+                    @currentResult
+                </MudText>
+
+                <MudDivider />
+
+                <MudText>Anzahl Kopf: @headCount</MudText>
+                <MudText>Anzahl Zahl: @tailCount</MudText>
+                <MudText>Würfe insgesamt: @totalThrows</MudText>
+            </MudStack>
         </MudPaper>
     </MudCardContent>
 
     <MudCardActions>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="true">
-            Später: Münze werfen
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="FlipCoin">
+            Münze werfen
+        </MudButton>
+
+        <MudButton Variant="Variant.Outlined"
+                   Color="Color.Secondary"
+                   OnClick="Reset"
+                   Disabled="@(totalThrows == 0)">
+            Zurücksetzen
         </MudButton>
     </MudCardActions>
 </MudCard>
+
+@code {
+    private readonly Random random = new();
+
+    private string currentResult = "Noch kein Wurf";
+    private int headCount;
+    private int tailCount;
+    private int totalThrows;
+
+    private void FlipCoin()
+    {
+        int randomNumber = random.Next(0, 2);
+
+        if (randomNumber == 0)
+        {
+            currentResult = "Kopf";
+            headCount++;
+        }
+        else
+        {
+            currentResult = "Zahl";
+            tailCount++;
+        }
+
+        totalThrows++;
+    }
+
+    private void Reset()
+    {
+        currentResult = "Noch kein Wurf";
+        headCount = 0;
+        tailCount = 0;
+        totalThrows = 0;
+    }
+}
