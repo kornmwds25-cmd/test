@@ -1,0 +1,34 @@
+# .NET build output
+bin/
+obj/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio / Rider / JetBrains
+.vs/
+.idea/
+*.DotSettings.user
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local tooling state
+.pi/
+.superpowers/
+
+# Environment / secrets
+.env
+.env.*
+appsettings.Local.json

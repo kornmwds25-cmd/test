@@ -1,0 +1,26 @@
+@page "/"
+
+<PageTitle>Random-Picker-Trio</PageTitle>
+
+<MudStack Spacing="4">
+    <div>
+        <MudText Typo="Typo.h3" GutterBottom="true">Random-Picker-Trio</MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Drei kleine Zufalls-Tools für das Git-Hands-On in Fortgeschrittene Informatik.
+        </MudText>
+    </div>
+
+    <MudGrid Spacing="3">
+        <MudItem xs="12" md="4">
+            <CoinFlipComponent />
+        </MudItem>
+
+        <MudItem xs="12" md="4">
+            <DiceComponent />
+        </MudItem>
+
+        <MudItem xs="12" md="4">
+            <SchereSteinPapierComponent />
+        </MudItem>
+    </MudGrid>
+</MudStack>
